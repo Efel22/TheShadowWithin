@@ -14,6 +14,7 @@ class ACPP_Enemy_Plush;
 class UCPP_BossHealthBar;
 class UStaticMeshComponent;
 class UBoxComponent;
+class ACPP_BossActivationVolume;
 
 /**
  * 
@@ -104,6 +105,14 @@ protected:
 	// Player Char. reference
 	UPROPERTY()
 	ACPP_PlayerChar* PlayerCharRef;
+
+	//Boss Activation
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Boss Activation")
+	ACPP_BossActivationVolume* activationVolume;
+
+	UFUNCTION()
+	void ActivateBoss();
+
 
 public:
 	// Called every frame

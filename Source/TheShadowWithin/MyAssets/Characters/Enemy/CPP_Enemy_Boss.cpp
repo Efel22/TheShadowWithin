@@ -20,6 +20,7 @@
 #include "MyAssets/UI/CPP_BossHealthBar.h"
 #include "Components/StaticMeshComponent.h"
 #include "MyAssets/Characters/Enemy/CPP_Enemy_Plush.h"
+#include "MyAssets/Actors/CPP_BossActivationVolume.h"
 
 ACPP_Enemy_Boss::ACPP_Enemy_Boss()
 {
@@ -43,6 +44,7 @@ void ACPP_Enemy_Boss::BeginPlay()
 		UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)
 	);
 
+	/*
 	if (HealthBarWidgetClass) {
 		HealthBarWidgetInstance = CreateWidget<UCPP_BossHealthBar>(GetWorld(), HealthBarWidgetClass);
 		if (HealthBarWidgetInstance) {
@@ -50,6 +52,7 @@ void ACPP_Enemy_Boss::BeginPlay()
 			HealthBarWidgetInstance->SetBossHealthBarMax(enemyHP);
 		}
 	}
+	*/
 
 	if (!enemy.IsEmpty()) {
 		remainingSpwnEnemy = enemy.Num() - 1;
@@ -63,7 +66,7 @@ void ACPP_Enemy_Boss::BeginPlay()
 		}
 	}*/
 
-	
+	activationVolume->OnBossArenaReached.AddDynamic(this, &ACPP_Enemy_Boss::ActivateBoss);
 
 }
 
@@ -226,6 +229,20 @@ void ACPP_Enemy_Boss::HasSpawnLimitReached_Implementation(int summonuedAlly) {
 	else {
 		enemyLimit += summonuedAlly;
 		//GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Green, FString::FromInt(enemyLimit));
+	}
+}
+
+void ACPP_Enemy_Boss::ActivateBoss() {
+	if (HealthBarWidgetClass) {
+		HealthBarWidgetInstance = CreateWidget<UCPP_BossHealthBar>(GetWorld(), HealthBarWidgetClass);
+		if (HealthBarWidgetInstance) {
+			HealthBarWidgetInstance->AddToViewport();
+			HealthBarWidgetInstance->SetBossHealthBarMax(enemyHP);
+		}
+	}
+
+	if (ACPP_EnemyAiController* enemyController = Cast<ACPP_EnemyAiController>(GetController())) {
+		enemyController->GetBlackboardComponent()->SetValueAsBool("IsBossActivated", true);
 	}
 }
 
