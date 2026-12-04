@@ -225,7 +225,7 @@ void ACPP_Enemy_Boss::HasSpawnLimitReached_Implementation(int summonuedAlly) {
 	}
 	else {
 		enemyLimit += summonuedAlly;
-		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Green, FString::FromInt(enemyLimit));
+		//GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Green, FString::FromInt(enemyLimit));
 	}
 }
 
