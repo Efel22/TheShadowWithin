@@ -32,6 +32,9 @@ ACPP_Enemy_Boss::ACPP_Enemy_Boss()
 	EnemySpawn = CreateDefaultSubobject<UStaticMeshComponent>("Spawnpoint");
 	EnemySpawn->SetupAttachment(GetSprite());
 
+	FinalShardSpawn = CreateDefaultSubobject<UStaticMeshComponent>("Final Shard Spawn");
+	FinalShardSpawn->SetupAttachment(GetSprite());
+
 	PrimaryActorTick.bCanEverTick = true;
 }
 
@@ -54,6 +57,7 @@ void ACPP_Enemy_Boss::BeginPlay()
 	}
 	*/
 
+	//~~~assigns the max number of spawnable enemies the boss can spawn for when the enemies are defeated the boss can summon them again
 	if (!enemy.IsEmpty()) {
 		remainingSpwnEnemy = enemy.Num() - 1;
 	}
@@ -143,9 +147,10 @@ void ACPP_Enemy_Boss::AttackPlayer_Implementation() {
 		ACPP_PlayerChar* player = Cast<ACPP_PlayerChar>(hit.GetActor());
 		if (player) {
 			GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::White, "Attacking Player");
-			player->LaunchCharacter(FVector(knockbackDirection, 0, 0), true, false);
+			
 			bEnemyIsAttacking = false;
 			if (!player->GetIsPlayerDefending()) {
+				player->LaunchCharacter(FVector(knockbackDirection, 0, 0), true, false);
 				player->Hurt();
 			}
 		}
@@ -194,6 +199,11 @@ void ACPP_Enemy_Boss::DefeatEnemy_Implementation() {
 
 		bHasBeenDefeated = true;
 		HealthBarWidgetInstance->SetBossHealthBar(0);
+
+		//~~~When the boss is defeated the final shard will appear to end the game
+		if (FinalShard) {
+			FinalShard->SetActorLocation(FinalShardSpawn->GetComponentLocation());
+		}
 	}
 	else {
 		enemyHP -= 1;
@@ -203,6 +213,7 @@ void ACPP_Enemy_Boss::DefeatEnemy_Implementation() {
 	
 }
 
+//~~~lowers the number of remaining enemies until boss can spawn more enemies
 void ACPP_Enemy_Boss::CanBossSpawnEnemies_Implementation(int defeatedAlly) {
 	if (remainingSpwnEnemy <= 1) {
 		if (ACPP_EnemyAiController* enemyController = Cast<ACPP_EnemyAiController>(GetController())) {
@@ -232,6 +243,7 @@ void ACPP_Enemy_Boss::HasSpawnLimitReached_Implementation(int summonuedAlly) {
 	}
 }
 
+//~~~When player crosses the activation volume the boss will activate and show its health bar and starting the behavior tree
 void ACPP_Enemy_Boss::ActivateBoss() {
 	if (HealthBarWidgetClass) {
 		HealthBarWidgetInstance = CreateWidget<UCPP_BossHealthBar>(GetWorld(), HealthBarWidgetClass);

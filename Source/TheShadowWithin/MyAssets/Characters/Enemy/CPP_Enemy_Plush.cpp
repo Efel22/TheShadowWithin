@@ -246,6 +246,7 @@ void ACPP_Enemy_Plush::AttackPlayer_Implementation() {
 			player->LaunchCharacter(FVector(knockbackDirection, 0, 0), true, false);
 			bEnemyIsAttacking = false;
 			if (!player->GetIsPlayerDefending()) {
+				player->LaunchCharacter(FVector(knockbackDirection, 0, 0), true, false);
 				player->Hurt();
 			}
 		}

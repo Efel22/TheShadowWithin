@@ -42,6 +42,7 @@ EBTNodeResult::Type UCPP_SummonEnemy_BTTask::ExecuteTask(UBehaviorTreeComponent&
 				summonedEnemy->SetActorLocation(enemy->GetSpawnLocation());
 
 				if (summonedEnemy->GetClass()->ImplementsInterface(UCPP_EnemyActionsInterface::StaticClass())) {
+					//~~~Moves the enemy to spawn to the summon location 
 					ICPP_EnemyActionsInterface::Execute_SummonEnemy(summonedEnemy);
 					//GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Red, "Summon Enemy");
 				}
