@@ -47,28 +47,10 @@ void ACPP_Enemy_Boss::BeginPlay()
 		UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)
 	);
 
-	/*
-	if (HealthBarWidgetClass) {
-		HealthBarWidgetInstance = CreateWidget<UCPP_BossHealthBar>(GetWorld(), HealthBarWidgetClass);
-		if (HealthBarWidgetInstance) {
-			HealthBarWidgetInstance->AddToViewport();
-			HealthBarWidgetInstance->SetBossHealthBarMax(enemyHP);
-		}
-	}
-	*/
-
 	//~~~assigns the max number of spawnable enemies the boss can spawn for when the enemies are defeated the boss can summon them again
 	if (!enemy.IsEmpty()) {
 		remainingSpwnEnemy = enemy.Num() - 1;
 	}
-	/*if (ACPP_EnemyAiController* enemyController = Cast<ACPP_EnemyAiController>(GetController())) {
-		ACPP_Enemy_Plush* spawnedEnemy = Cast<ACPP_Enemy_Plush>(enemyController);
-		if (spawnedEnemy) {
-			spawnedEnemy->OnSpawnDefeat.AddDynamic(this, &ACPP_Enemy_Boss::CanBossSpawnEnemies);
-			spawnedEnemy->OnSpawnCreated.AddDynamic(this, &ACPP_Enemy_Boss::HasSpawnLimitReached);
-			GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Green, "Event dispatcher implemented");
-		}
-	}*/
 
 	activationVolume->OnBossArenaReached.AddDynamic(this, &ACPP_Enemy_Boss::ActivateBoss);
 
@@ -100,9 +82,7 @@ void ACPP_Enemy_Boss::OnBeginAttackOverlap(UPrimitiveComponent* OverlappedCompon
 void ACPP_Enemy_Boss::OnEndAttackOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex) {
 	ACPP_PlayerChar* player = Cast<ACPP_PlayerChar>(OtherActor);
 	if (player) {
-		/*if (ACPP_EnemyAiController* enemyController = Cast<ACPP_EnemyAiController>(GetController())) {
-			enemyController->GetBlackboardComponent()->SetValueAsBool("CanAttackPlayer", false);
-		}*/
+	
 		StopAttack();
 		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::White, "Stop");
 	}
