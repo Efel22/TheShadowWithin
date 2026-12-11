@@ -26,6 +26,7 @@ void ACPP_EnemyAiController::OnPossess(APawn* InPawn) {
 }
 
 
+//~~~Sets up the perception system for when the enemy sees the player 
 void ACPP_EnemyAiController::SetupPerceptionSystem() {
 	SightConfig = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("Sight Config"));
 
@@ -46,7 +47,7 @@ void ACPP_EnemyAiController::SetupPerceptionSystem() {
 	}
 }
 
-//When the AI sees the player set the can see playerbool to true to execute diferent task
+//~~~When the AI sees the player set the can see playerbool to true to execute diferent task
 void ACPP_EnemyAiController::OnTargetDetected(AActor* Actor, FAIStimulus const Stimulus) {
 	if (auto* const ch = Cast<ACPP_PlayerChar>(Actor)) {
 		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Red, "I FOUND YOU!!!");
