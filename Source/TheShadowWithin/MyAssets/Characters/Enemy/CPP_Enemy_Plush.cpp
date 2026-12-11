@@ -243,7 +243,7 @@ void ACPP_Enemy_Plush::AttackPlayer_Implementation() {
 		ACPP_PlayerChar* player = Cast<ACPP_PlayerChar>(hit.GetActor());
 		if (player) {
 			GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::White, "Attacking Player");
-			player->LaunchCharacter(FVector(knockbackDirection, 0, 0), true, false);
+			//player->LaunchCharacter(FVector(knockbackDirection, 0, 0), true, false);
 			bEnemyIsAttacking = false;
 			if (!player->GetIsPlayerDefending()) {
 				player->LaunchCharacter(FVector(knockbackDirection, 0, 0), true, false);

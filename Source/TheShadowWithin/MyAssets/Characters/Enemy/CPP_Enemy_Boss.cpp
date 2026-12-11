@@ -266,15 +266,16 @@ void ACPP_Enemy_Boss::AttackPlayer_Implementation()
 				);
 			}
 
-			player->LaunchCharacter(
-				FVector(knockbackDirection, 0, 0),
-				true,
-				false
-			);
+			
 
 			// Check if the player is defending
 			if (!player->GetIsPlayerDefending())
 			{
+				player->LaunchCharacter(
+					FVector(knockbackDirection, 0, 0),
+					true,
+					false
+				);
 				player->Hurt();
 			}
 		}
