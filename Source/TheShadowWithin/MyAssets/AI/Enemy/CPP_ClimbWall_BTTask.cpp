@@ -22,6 +22,7 @@ EBTNodeResult::Type UCPP_ClimbWall_BTTask::ExecuteTask(UBehaviorTreeComponent& O
 	{
 		//Blackboard components
 		
+			//~~~Simply sets the movement to flying to allow the enemy to climb
 			//Enemy
 			if (auto* enemy = Cast<ACPP_Enemy_Plush>(controller->GetPawn()))
 			{
@@ -43,6 +44,7 @@ void UCPP_ClimbWall_BTTask::TickTask(UBehaviorTreeComponent& OwnerComp, uint8* N
 	if (auto* const controller = Cast<ACPP_EnemyAiController>(OwnerComp.GetAIOwner()))
 	{
 		
+			//~~~Checks if the enemy is chasing the player while climbing to start decending
 			if (FollowingPlayer) {
 				if (auto* enemy = Cast<ACPP_Enemy_Plush>(controller->GetPawn()))
 				{
@@ -81,6 +83,7 @@ void UCPP_ClimbWall_BTTask::TickTask(UBehaviorTreeComponent& OwnerComp, uint8* N
 				{
 					enemy->AddMovementInput(FVector(0, 0, 1), 1);
 
+					//~~~Similar to standard movement if the player moves away and the enemy is still climbing the enemy will return to the patrol point
 					if (!enemy->WasRecentlyRendered() && enemy->GetEnemyIsStuckClimbing())
 					{
 						//GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::White, "RENDER UPON ME");

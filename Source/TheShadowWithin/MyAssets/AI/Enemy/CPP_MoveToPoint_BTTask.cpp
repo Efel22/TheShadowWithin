@@ -12,7 +12,7 @@ UCPP_MoveToPoint_BTTask::UCPP_MoveToPoint_BTTask(FObjectInitializer const& Objec
 	NodeName = TEXT("Find Patrol Point");
 }
 
-//When executed it will find the patrol path on the next index so that the ai can move towrds it
+//When executed it will find the patrol path on the next index so that the ai can move towards it
 EBTNodeResult::Type UCPP_MoveToPoint_BTTask::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
 {
 	//Enemy controller
@@ -29,6 +29,9 @@ EBTNodeResult::Type UCPP_MoveToPoint_BTTask::ExecuteTask(UBehaviorTreeComponent&
 				//Patrol point
 				auto* const PatrolPoint = enemy->GetPatrolPoint();
 
+
+				//~~~Validators to prevent the game from crashing
+				//~~~Added By Eliel
 				// Make sure the patrol point actor exists
 				if (!IsValid(PatrolPoint))
 				{

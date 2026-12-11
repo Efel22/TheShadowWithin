@@ -46,7 +46,7 @@ void UCPP_ChasePlayer_BTTask::TickTask(UBehaviorTreeComponent& OwnerComp, uint8*
 				}
 				//enemy->AddMovementInput(FVector(1, 0, 0), newFacingDirection);
 				
-				
+				//~~~When the enemy is following the player and the player is slightly higher or there is a gap between them the enemy will jump to try to reach the player
 				int verticalDirection = player->GetActorLocation().Z - enemy->GetActorLocation().Z;
 				if ((verticalDirection >= 0 && (enemy->GetCharacterMovement()->Velocity.Z < -10 && enemy->GetCharacterMovement()->IsFalling())) && enemy->GetEnemyCanJump() ) {
 					if (enemy->GetClass()->ImplementsInterface(UCPP_EnemyActionsInterface::StaticClass())) {

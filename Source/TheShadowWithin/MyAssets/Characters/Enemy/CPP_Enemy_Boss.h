@@ -214,6 +214,14 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Boss Activation")
 	ACPP_BossActivationVolume* activationVolume = nullptr;
 
+	//~~~Final shard to appear when the boss is defeated
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Shard")
+	AActor* FinalShard;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	UStaticMeshComponent* FinalShardSpawn;
+
+	
 	UFUNCTION(BlueprintCallable, Category = "Boss")
 	void ActivateBoss();
 

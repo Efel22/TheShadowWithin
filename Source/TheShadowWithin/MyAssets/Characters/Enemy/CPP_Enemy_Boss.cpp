@@ -56,6 +56,9 @@ ACPP_Enemy_Boss::ACPP_Enemy_Boss()
 
 	EnemySpawn->SetupAttachment(GetSprite());
 
+	FinalShardSpawn = CreateDefaultSubobject<UStaticMeshComponent>("Final Shard Spawn");
+	FinalShardSpawn->SetupAttachment(GetSprite());
+	
 	// Particles that play while the boss is summoning
 	Particles_WhileSummoning = CreateDefaultSubobject<UNiagaraComponent>(
 		TEXT("While Summoning Particles")
@@ -82,8 +85,8 @@ void ACPP_Enemy_Boss::BeginPlay()
 		UGameplayStatics::GetPlayerCharacter(GetWorld(), 0)
 	);
 
-	if (!enemy.IsEmpty())
-	{
+	//~~~assigns the max number of spawnable enemies the boss can spawn for when the enemies are defeated the boss can summon them again
+	if (!enemy.IsEmpty()) {
 		remainingSpwnEnemy = enemy.Num() - 1;
 	}
 
@@ -263,15 +266,16 @@ void ACPP_Enemy_Boss::AttackPlayer_Implementation()
 				);
 			}
 
-			player->LaunchCharacter(
-				FVector(knockbackDirection, 0, 0),
-				true,
-				false
-			);
+			
 
 			// Check if the player is defending
 			if (!player->GetIsPlayerDefending())
 			{
+				player->LaunchCharacter(
+					FVector(knockbackDirection, 0, 0),
+					true,
+					false
+				);
 				player->Hurt();
 			}
 		}
@@ -345,6 +349,12 @@ void ACPP_Enemy_Boss::DefeatEnemy_Implementation()
 
 		// Update the animation states
 		bHasBeenDefeated = true;
+		//HealthBarWidgetInstance->SetBossHealthBar(0);
+
+		//~~~When the boss is defeated the final shard will appear to end the game
+		if (FinalShard) {
+			FinalShard->SetActorLocation(FinalShardSpawn->GetComponentLocation());
+		}
 		bEnemyIsHurt = false;
 		bEnemyIsAttacking = false;
 
