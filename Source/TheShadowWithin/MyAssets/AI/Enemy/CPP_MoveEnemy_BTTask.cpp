@@ -59,7 +59,7 @@ void UCPP_MoveEnemy_BTTask::TickTask(UBehaviorTreeComponent& OwnerComp, uint8* N
 					//GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::White, "Moving");
 
 
-					
+					//~~~This is for when the enemy is lost and cant return to its patrol point. It uses the recent rendered bool to make sure the enemy is out of sight of the player to despawn
 					if (FMath::IsNearlyZero(DirectionX, 1.f) && !enemy->WasRecentlyRendered() && !enemy->GetEnemyIsLost())
 					{
 						//GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::White, "RENDER UPON ME");

@@ -33,6 +33,7 @@ void ACPP_BossActivationVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedCo
 		if (!bHasActivatedBoss) {
 
 			if (player) {
+				//~~~use a delegate to tell the boss to activate and block the path for the player
 				OnBossArenaReached.Broadcast();
 				/*
 				if (HealthBarWidgetClass) {
